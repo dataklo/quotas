@@ -30,6 +30,10 @@ services:
     logging: *logging
   web:
     <<: *common
+    volumes:
+      - /mnt/nas/scan-in:/data/scan-in:ro
+      - /mnt/nas/scan-out:/data/scan-out:ro
+      - /var/lib/quotas-briefmonitor:/data/app
     healthcheck: {test: ["CMD", "curl", "-fsS", "http://localhost:8000/healthz"], interval: 30s, timeout: 5s, retries: 10}
   worker:
     <<: *common
